@@ -1,0 +1,55 @@
+﻿{
+  "doctors": [
+    {
+      "id": "DOC-01",
+      "name": "Dr. Meera Nair",
+      "specialty": "General Physician",
+      "experience": "11 Years",
+      "phone": "+91-98001-11223",
+      "slots": ["09:30 AM", "11:00 AM", "03:30 PM", "05:00 PM"]
+    },
+    {
+      "id": "DOC-02",
+      "name": "Dr. Siddharth Kulkarni",
+      "specialty": "Dermatologist",
+      "experience": "8 Years",
+      "phone": "+91-98001-44556",
+      "slots": ["10:00 AM", "12:30 PM", "04:15 PM"]
+    },
+    {
+      "id": "DOC-03",
+      "name": "Dr. Priya Deshmukh",
+      "specialty": "Gastroenterologist & Physician",
+      "experience": "14 Years",
+      "phone": "+91-98001-77889",
+      "slots": ["10:30 AM", "02:00 PM", "06:00 PM"]
+    }
+  ],
+  "disease_cures": {
+    "dengue": {
+      "condition": "Suspected Viral / Dengue-like Fever (Mock Analysis)",
+      "cure": "Prioritize oral hydration (ORS, coconut water, fluids), strict rest, and fever control only as advised by a doctor. Avoid self-medicating with NSAIDs/aspirin and get a CBC/platelet check promptly.",
+      "doctor": "General Physician"
+    },
+    "typhoid": {
+      "condition": "Enteric / Typhoid-like Symptoms (Mock Analysis)",
+      "cure": "Consume clean boiled water and easily digestible foods (khichdi, curd, bananas). Seek medical evaluation for confirmatory testing and doctor-prescribed treatment.",
+      "doctor": "General Physician"
+    },
+    "skin": {
+      "condition": "Mild Dermatitis / Rash (Mock Analysis)",
+      "cure": "Keep the affected area clean and dry, apply gentle soothing lotion (such as calamine or plain moisturizer), and avoid scratching or harsh chemicals.",
+      "doctor": "Dermatologist"
+    },
+    "gastritis": {
+      "condition": "Acid Reflux / Mild Gastritis (Mock Analysis)",
+      "cure": "Eat smaller, more frequent meals; avoid spicy, fried, or caffeinated items; stay upright after eating.",
+      "doctor": "Gastroenterologist & Physician"
+    },
+    "default": {
+      "condition": "General Health Concern (Mock Report Review)",
+      "cure": "Maintain hydration, balanced nutrition, and adequate sleep. Share your uploaded report with a qualified doctor for an accurate clinical diagnosis.",
+      "doctor": "General Physician"
+    }
+  }
+}

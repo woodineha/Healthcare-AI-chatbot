@@ -1,0 +1,70 @@
+﻿{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey", "namaste", "vanakkam", "namaskara"],
+      "responses": {
+        "English": "Hello! How can I help you today? Describe your symptoms, upload a report, or use Call Doctor / Book Appointment.",
+        "Hindi": "नमस्ते! मैं आपकी कैसे मदद कर सकती हूँ? आप अपने लक्षण बता सकते हैं, रिपोर्ट अपलोड कर सकते हैं या अपॉइंटमेंट बुक कर सकते हैं।",
+        "Telugu": "హలో! నేను మీకు ఎలా సహాయం చేయగలను? మీ లక్షణాలను చెప్పండి లేదా డాక్టర్ అపాయింట్‌మెంట్ బుక్ చేసుకోండి.",
+        "Kannada": "ನಮಸ್ಕಾರ! ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು? ನಿಮ್ಮ ಲಕ್ಷಣಗಳನ್ನು ತಿಳಿಸಿ ಅಥವಾ ವೈದ್ಯರ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ.",
+        "Tamil": "வணக்கம்! நான் உங்களுக்கு எப்படி உதவலாம்? உங்கள் அறிகுறிகளைக் கூறுங்கள் அல்லது மருத்துவரைத் தொடர்பு கொள்ளவும்."
+      }
+    },
+    {
+      "tag": "fever",
+      "patterns": ["fever", "temperature", "shivering", "chills", "body heat", "bukhar"],
+      "responses": {
+        "English": "It sounds like a mild fever. Stay hydrated, take rest, wear light clothing, and check your temperature regularly.",
+        "Hindi": "यह हल्का बुखार लग रहा है। खूब पानी पिएं, आराम करें और तापमान जांचते रहें।",
+        "Telugu": "ఇది సాధారణ జ్వరం కావచ్చు. నీరు ఎక్కువగా తాగండి, విశ్రాంతి తీసుకోండి మరియు ఉష్ణోగ్రతను గమనించండి.",
+        "Kannada": "ಇದು ಸಾಮಾನ್ಯ ಜ್ವರವಾಗಿರಬಹುದು. ಹೆಚ್ಚು ನೀರು ಕುಡಿಯಿರಿ, ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಜ್ವರವನ್ನು ಗಮನಿಸಿ.",
+        "Tamil": "இது லேசான காய்ச்சலாக இருக்கலாம். நன்கு தண்ணீர் குடிக்கவும், ஓய்வெடுக்கவும், வெப்பநிலையை கவனிக்கவும்."
+      }
+    },
+    {
+      "tag": "cold_cough",
+      "patterns": ["cold", "cough", "sore throat", "sneezing", "runny nose", "khansi"],
+      "responses": {
+        "English": "For a mild cold or cough, try warm fluids, steam inhalation, and rest. Consult a doctor if breathing feels difficult.",
+        "Hindi": "हल्की सर्दी या खांसी के लिए गर्म तरल पदार्थ लें, भाप लें और आराम करें।",
+        "Telugu": "జలుబు లేదా దగ్గుకు వేడి పానీయాలు తీసుకోండి, ఆవిరి పట్టండి మరియు విశ్రాంతి తీసుకోండి.",
+        "Kannada": "ಶೀತ ಅಥವಾ ಕೆಮ್ಮಿಗೆ ಬಿಸಿ ದ್ರವಗಳನ್ನು ಸೇವಿಸಿ, ಹಬೆ ತೆಗೆದುಕೊಳ್ಳಿ ಮತ್ತು ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.",
+        "Tamil": "சளி அல்லது இருமலுக்கு சூடான பானங்கள் குடிக்கவும், நீராவி பிடிக்கவும், ஓய்வெடுக்கவும்."
+      }
+    },
+    {
+      "tag": "headache",
+      "patterns": ["headache", "head pain", "migraine", "sir dard"],
+      "responses": {
+        "English": "Headaches can be tiring. Rest in a quiet, dimly lit room, drink water, and avoid screen strain.",
+        "Hindi": "सिरदर्द थका देने वाला हो सकता है। शांत जगह पर आराम करें, पानी पिएं और स्क्रीन से दूरी बनाएं।",
+        "Telugu": "తలనొప్పి అలసట కలిగిస్తుంది. ప్రశాంతంగా విశ్రాంతి తీసుకోండి మరియు నీరు తాగండి.",
+        "Kannada": "ತಲೆನೋವು ಆಯಾಸ ತರಬಹುದು. ಶಾಂತವಾಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ನೀರು ಕುಡಿಯಿರಿ.",
+        "Tamil": "தலைவலி சோர்வைத் தரலாம். அமைதியாக ஓய்வெடுத்து தண்ணீர் குடிக்கவும்."
+      }
+    },
+    {
+      "tag": "stomach",
+      "patterns": ["stomach", "acidity", "indigestion", "stomach pain", "gas", "pet dard"],
+      "responses": {
+        "English": "It might be due to indigestion or acidity. Avoid oily or spicy food for now and drink warm water.",
+        "Hindi": "यह अपच या एसिडिटी के कारण हो सकता है। फिलहाल तला-भुना खाना न खाएं और गुनगुना पानी पिएं।",
+        "Telugu": "ఇది అజీర్ణం లేదా యాసిడిటీ వల్ల కావచ్చు. నూనె పదార్థాలు తగ్గించి వేడి నీరు తాగండి.",
+        "Kannada": "ಇದು ಅಜೀರ್ಣ ಅಥವಾ ಆಮ್ಲೀಯತೆಯಿಂದ ಉಂಟಾಗಿರಬಹುದು. ಎಣ್ಣೆಯುಕ್ತ ಆಹಾರ ತಪ್ಪಿಸಿ ಬಿಸಿ ನೀರು ಕುಡಿಯಿರಿ.",
+        "Tamil": "இது அஜீரணம் அல்லது அமிலத்தன்மையால் ஏற்படலாம். எண்ணெய் உணவைத் தவிர்த்து வெதுவெதுப்பான நீர் குடிக்கவும்."
+      }
+    },
+    {
+      "tag": "stress",
+      "patterns": ["stress", "anxious", "anxiety", "worried", "tired", "fatigue"],
+      "responses": {
+        "English": "Take a few slow, deep breaths. Short breaks, light stretching, and proper sleep can help ease stress and fatigue.",
+        "Hindi": "कुछ देर गहरी सांस लें। थोड़ा आराम करें, हल्की स्ट्रेचिंग करें और पर्याप्त नींद लें।",
+        "Telugu": "కొద్దిసేపు నెమ్మదిగా లోతుగా శ్వాస తీసుకోండి. విశ్రాంతి తీసుకోండి మరియు తగినంత నిద్రపోండి.",
+        "Kannada": "ಸ್ವಲ್ಪ ಹೊತ್ತು ನಿಧಾನವಾಗಿ ಆಳವಾದ ಉಸಿರಾಟ ಮಾಡಿ. ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ ಮತ್ತು ಸಾಕಷ್ಟು ನಿದ್ರಿಸಿ.",
+        "Tamil": "சில நிமிடங்கள் மெதுவாக ஆழமாக மூச்சு விடுங்கள். ஓய்வெடுத்து போதுமான தூக்கம் கொள்ளுங்கள்."
+      }
+    }
+  ]
+}

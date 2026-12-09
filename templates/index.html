@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Healthcare Chatbot</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #eef2f6; color: #1f2933; }
+    header {
+      background: #0f2942; color: #fff; padding: 14px 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button, input {
+      padding: 9px 12px; border-radius: 6px; border: 1px solid #cbd2d9; font-size: 14px;
+    }
+    button { cursor: pointer; border: none; font-weight: 600; color: #fff; }
+    .btn-send { background: #9b1c1c; }
+    .btn-upload { background: #0e7490; }
+    .btn-call { background: #15803d; }
+    .btn-book { background: #b45309; }
+
+    .main { max-width: 920px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    #chat-window {
+      height: 360px; overflow-y: auto; border: 1px solid #d9e2ec;
+      border-radius: 8px; padding: 14px; background: #f8fafc; margin-bottom: 14px;
+    }
+    .bubble { margin: 10px 0; padding: 10px 14px; border-radius: 8px; line-height: 1.45; }
+    .user-bubble { background: #fee2e2; color: #7f1d1d; margin-left: 15%; text-align: right; }
+    .bot-bubble { background: #e0f2fe; color: #0c4a6e; margin-right: 15%; }
+    .sys-bubble { background: #fef3c7; color: #78350f; font-size: 13px; }
+
+    .chat-form { display: flex; gap: 10px; }
+    .chat-form input { flex: 1; }
+
+    .feature-box {
+      display: none; margin-top: 18px; padding: 18px;
+      border-radius: 8px; border: 1px solid #cbd2d9; background: #f8fafc;
+    }
+    .feature-box h3 { margin-top: 0; color: #0f2942; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select { width: 100%; background: #fff; }
+
+    .doc-item {
+      background: #fff; border: 1px solid #d9e2ec; border-radius: 8px;
+      padding: 12px 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .bookings-list { margin-top: 14px; font-size: 14px; }
+    .bookings-list ul { padding-left: 18px; margin: 6px 0 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 AI Healthcare Chatbot</h1>
+  <div class="controls">
+    <select id="langSelect" aria-label="Select Language">
+      <option value="English">English</option>
+      <option value="Hindi">Hindi (हिन्दी)</option>
+      <option value="Telugu">Telugu (తెలుగు)</option>
+      <option value="Kannada">Kannada (ಕನ್ನಡ)</option>
+      <option value="Tamil">Tamil (தமிழ்)</option>
+    </select>
+    <button class="btn-upload" onclick="toggleBox('uploadBox')">Upload Disease / Report</button>
+    <button class="btn-call" onclick="toggleBox('callBox')">Call Doctor</button>
+    <button class="btn-book" onclick="toggleBox('bookBox')">Book Appointment</button>
+  </div>
+</header>
+
+<div class="main">
+  <div class="card">
+    <div id="chat-window">
+      <div class="bubble bot-bubble">
+        <strong>Bot:</strong> Hello! Tell me your symptoms, upload a disease/report for a mock cure suggestion, call a doctor, or book an appointment.
+      </div>
+    </div>
+
+    <div class="chat-form">
+      <input type="text" id="msgInput" placeholder="Type symptoms like fever, cold, headache, stomach pain..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="btn-send" onclick="sendChat()">Send</button>
+    </div>
+
+    <!-- Upload Disease / Report Section -->
+    <div id="uploadBox" class="feature-box">
+      <h3>Upload Disease / Report (Mock Cure Lookup)</h3>
+      <div class="field">
+        <label>Patient Name</label>
+        <input type="text" id="upPatient" placeholder="e.g., Neha" />
+      </div>
+      <div class="field">
+        <label>Disease or Symptom Keyword (e.g., dengue, typhoid, skin, gastritis)</label>
+        <input type="text" id="upDisease" placeholder="Enter disease name or notes" />
+      </div>
+      <div class="field">
+        <label>Upload Report / Image (Fake/Sample File)</label>
+        <input type="file" id="upFile" />
+      </div>
+      <button class="btn-upload" onclick="submitUpload()">Get Suggested Cure</button>
+    </div>
+
+    <!-- Call Doctor Section -->
+    <div id="callBox" class="feature-box">
+      <h3>Call a Doctor (Fake Directory)</h3>
+      {% for d in doctors %}
+      <div class="doc-item">
+        <div>
+          <strong>{{ d.name }}</strong> — {{ d.specialty }} ({{ d.experience }})<br />
+          <small>Phone: {{ d.phone }}</small>
+        </div>
+        <a href="tel:{{ d.phone }}" onclick="logCall('{{ d.name }}', '{{ d.phone }}')">
+          <button class="btn-call" type="button">Call Now</button>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Book Appointment Section -->
+    <div id="bookBox" class="feature-box">
+      <h3>Book an Appointment</h3>
+      <div class="field">
+        <label>Patient Name</label>
+        <input type="text" id="bkPatient" placeholder="Enter patient name" />
+      </div>
+      <div class="field">
+        <label>Select Doctor</label>
+        <select id="bkDoctor">
+          {% for d in doctors %}
+          <option value="{{ d.name }} ({{ d.specialty }})">{{ d.name }} — {{ d.specialty }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label>Preferred Date</label>
+        <input type="date" id="bkDate" />
+      </div>
+      <div class="field">
+        <label>Time Slot</label>
+        <select id="bkSlot">
+          <option value="09:30 AM">09:30 AM</option>
+          <option value="11:00 AM">11:00 AM</option>
+          <option value="02:00 PM">02:00 PM</option>
+          <option value="05:00 PM">05:00 PM</option>
+        </select>
+      </div>
+      <button class="btn-book" onclick="submitBooking()">Confirm Appointment</button>
+
+      <div class="bookings-list" id="bookingsContainer">
+        <strong>Booked Appointments:</strong>
+        <ul id="bookingsUl">
+          {% for a in appointments %}
+          <li><strong>{{ a.id }}</strong>: {{ a.patient_name }} with {{ a.doctor }} on {{ a.date }} at {{ a.slot }}</li>
+          {% else %}
+          <li>No appointments booked yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleBox(id) {
+    document.querySelectorAll(".feature-box").forEach(box => {
+      box.style.display = (box.id === id && box.style.display !== "block") ? "block" : "none";
+    });
+  }
+
+  function addBubble(html, type) {
+    const win = document.getElementById("chat-window");
+    const el = document.createElement("div");
+    el.className = `bubble ${type}`;
+    el.innerHTML = html;
+    win.appendChild(el);
+    win.scrollTop = win.scrollHeight;
+  }
+
+  async function sendChat() {
+    const input = document.getElementById("msgInput");
+    const msg = input.value.trim();
+    if (!msg) return;
+    const lang = document.getElementById("langSelect").value;
+
+    addBubble(`<strong>You:</strong> ${msg}`, "user-bubble");
+    input.value = "";
+
+    const res = await fetch("/get", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ msg, lang })
+    });
+    const data = await res.json();
+    addBubble(`<strong>Bot:</strong> ${data.reply}`, "bot-bubble");
+  }
+
+  async function submitUpload() {
+    const formData = new FormData();
+    formData.append("patient_name", document.getElementById("upPatient").value);
+    formData.append("disease_name", document.getElementById("upDisease").value);
+    const fileInput = document.getElementById("upFile");
+    if (fileInput.files.length > 0) {
+      formData.append("report_file", fileInput.files[0]);
+    }
+
+    const res = await fetch("/upload_disease", { method: "POST", body: formData });
+    const data = await res.json();
+
+    addBubble(`<strong>You:</strong> Uploaded report (<em>${data.file_name}</em>) for <strong>${data.patient_name}</strong>`, "user-bubble");
+    addBubble(`
+      <strong>Bot (Mock Cure Guide):</strong><br/>
+      <b>Assessment:</b> ${data.condition}<br/>
+      <b>General Care / Remedy:</b> ${data.cure}<br/>
+      <b>Suggested Specialist:</b> ${data.specialist}
+    `, "bot-bubble");
+
+    document.getElementById("uploadBox").style.display = "none";
+  }
+
+  function logCall(docName, phone) {
+    addBubble(`<strong>Call Action:</strong> Dialing <b>${docName}</b> at <b>${phone}</b> (simulated/device dialer).`, "sys-bubble");
+  }
+
+  async function submitBooking() {
+    const payload = {
+      patient_name: document.getElementById("bkPatient").value,
+      doctor: document.getElementById("bkDoctor").value,
+      date: document.getElementById("bkDate").value || "2026-12-10",
+      slot: document.getElementById("bkSlot").value
+    };
+
+    const res = await fetch("/book_appointment", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    const apt = data.appointment;
+
+    addBubble(`<strong>Bot:</strong> Appointment <b>${apt.id}</b> confirmed for <b>${apt.patient_name}</b> with <b>${apt.doctor}</b> on <b>${apt.date}</b> at <b>${apt.slot}</b>.`, "bot-bubble");
+
+    const ul = document.getElementById("bookingsUl");
+    ul.innerHTML = data.all_appointments.map(a =>
+      `<li><strong>${a.id}</strong>: ${a.patient_name} with ${a.doctor} on ${a.date} at ${a.slot}</li>`
+    ).join("");
+  }
+</script>
+
+</body>
+</html>
